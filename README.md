@@ -23,3 +23,7 @@ Przykładowe zastosowania to analiza ruchu awatarów, śledzenie sylwetek i dło
 [Architektura](ARCHITECTURE.md) · [kontrakty](docs/contracts.md) · [testy](docs/testing.md) · [roadmap](docs/roadmap.md) · [prywatność](docs/privacy.md).
 
 Kanoniczne eksperymentalne API obejmuje `lib_track.core.observation.TrackObservation` (Python 3.11+). Istnieją testy jednostkowe walidacji obserwacji, lecz brak testów algorytmu śledzenia i potwierdzonego odbiorcy produkcyjnego. Nie przeprowadzono build ani clean-install pakietu. Wydanie i witryna GitHub Pages nie są publikowane.
+
+## Licencja
+
+Kod własny i własna dokumentacja: [Apache-2.0](LICENSE). Materiały zewnętrzne zachowują własne warunki. Licencja nie oznacza zatwierdzonego wydania.
