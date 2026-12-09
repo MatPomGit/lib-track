@@ -11,9 +11,9 @@ device_validation_status: not_applicable
 pages_status: not_configured
 release_status: not_released
 source_version: 0.2.0
-next_action: verify_tracker_ci_and_prepare_python_distribution
+next_action: verify_distribution_ci_and_independent_review
 blockers:
   - motion_prediction_and_trajectory_history_not_implemented
   - verify_third_party_rights_and_release_approval
   - consumer_tracking_e2e_not_run
-  - wheel_build_and_clean_install_not_run
+  - wheel_build_and_clean_install_require_exact_sha_ci

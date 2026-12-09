@@ -1,5 +1,5 @@
 # Dystrybucja
 
-Docelowo pakiet Python lib-track, źródła w src/lib_track/. Moduły TrackObservation, TrackState i PointTracker2D są importowalne ze źródeł. Manifest pyproject.toml, build, wheel/sdist, clean-install i wydanie pozostają otwarte.
+Pakiet Python lib-track, źródła w src/lib_track/. Manifest pyproject.toml określa wersję 0.2.0 i PEP 517 backend setuptools. CI buduje sdist, wheel z sdist oraz instaluje wheel w pustym venv; weryfikuje import kontraktu, zawartość, licencję i sumy SHA-256. Brak zależności runtime i publikacji. Dowód wymaga logu CI dla exact SHA.
 
-Przed dystrybucją: licencja, deterministyczne zależności, testy API i numeryki, clean-install, analiza bezpieczeństwa i osobna zgoda. Integracje sprzętowe wymagają odrębnych dowodów. Publikacja Pages i Release wymaga osobnej zgody.
+Przed wydaniem: niezależna recenzja, audyt licencji i supply chain, testy odbiorców, autoryzacja dystrybucji. Integracje sprzętowe i Pages mają odrębne bramki.

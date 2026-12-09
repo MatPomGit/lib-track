@@ -13,7 +13,7 @@ Wdrożenie nie wymaga nowej kolejki agentów ani serwera. Testy modeli/robotów 
 
 ## Najbliższe pakiety prac
 
-**Wersja planu:** 1.1.0 · **Data:** 2026-12-03 · **Priorytet:** P2 (po źródle danych i benchmarku)
+**Wersja planu:** 1.2.0 · **Data:** 2026-12-09 · **Priorytet:** P2 (po źródle danych i benchmarku)
 
 ### Stan i dowody
 
@@ -21,7 +21,7 @@ Wdrożenie nie wymaga nowej kolejki agentów ani serwera. Testy modeli/robotów 
 
 ### Następny pakiet prac
 
-Dodano deterministyczne fixture generowane w testach, bez danych zewnętrznych. Kolejny pakiet: weryfikacja CI, dystrybucja Python (wheel/sdist i clean-install), następnie model ruchu i porównanie jakości identyfikatorów.
+Dodano deterministyczne fixture generowane w testach, bez danych zewnętrznych. Dodano manifest Python i automatyczną bramkę wheel/sdist, clean-install oraz test zainstalowanego API. Wyniki dla aktualnego SHA są rejestrowane w CI. Kolejny pakiet: model ruchu i porównanie jakości identyfikatorów po weryfikacji bieżącego PR.
 
 ### Kryterium odbioru
 

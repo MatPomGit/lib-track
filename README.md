@@ -2,7 +2,7 @@
 
 **Tracking:** wspólna biblioteka do śledzenia obiektów, osób, punktów i trajektorii w czasie. Celem jest utrzymywanie tożsamości śledzonego obiektu na podstawie kolejnych obserwacji, w 2D lub 3D, niezależnie od konkretnego silnika wizji, robota lub symulatora.
 
-**Status: EXPERIMENTAL_TRACKING_2D / NOT_RELEASED.** Zaimplementowano `TrackObservation`, `TrackState` oraz `PointTracker2D`: deterministyczne kojarzenie punktów, lokalne ID i cykl active/lost/terminated. Predykcja ruchu, geometria 3D i historia trajektorii pozostają planowane. Nie ma jeszcze pakietu dystrybucyjnego.
+**Status: EXPERIMENTAL_TRACKING_2D / NOT_RELEASED.** Zaimplementowano `TrackObservation`, `TrackState` oraz `PointTracker2D`: deterministyczne kojarzenie punktów, lokalne ID i cykl active/lost/terminated. Predykcja ruchu, geometria 3D i historia trajektorii pozostają planowane. Pakiet można budować lokalnie z manifestu Python; biblioteka pozostaje niewydana.
 
 ## Moduły
 
@@ -22,7 +22,7 @@ Przykładowe zastosowania to analiza ruchu awatarów, śledzenie sylwetek i dło
 
 [Architektura](ARCHITECTURE.md) · [kontrakty](docs/contracts.md) · [testy](docs/testing.md) · [roadmap](docs/roadmap.md) · [prywatność](docs/privacy.md).
 
-Kanoniczne eksperymentalne API 0.2.0 obejmuje `TrackObservation`, `TrackState` i `PointTracker2D` (Python 3.11+). Dostępne są testy syntetyczne, w tym przypadek przełączenia ID przy przecięciu ścieżek. Weryfikacja rzeczywistych odbiorców pozostaje otwarta. Nie przeprowadzono build ani clean-install pakietu. Wydanie i witryna GitHub Pages nie są publikowane.
+Kanoniczne eksperymentalne API 0.2.0 obejmuje `TrackObservation`, `TrackState` i `PointTracker2D` (Python 3.11+). Dostępne są testy syntetyczne, w tym przypadek przełączenia ID przy przecięciu ścieżek. Weryfikacja rzeczywistych odbiorców pozostaje otwarta. Build i clean-install są kontrolowane w CI dla konkretnego SHA. Instrukcja: [instalacja](docs/installation.md). Wydanie i witryna GitHub Pages nie są publikowane.
 
 ## Licencja
 

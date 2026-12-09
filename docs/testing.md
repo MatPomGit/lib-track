@@ -27,4 +27,8 @@ python -m unittest discover -s tests -v
 
 ## Bazowy tracker 0.2.0
 
-`tests/test_tracker.py` zawiera syntetyczne przypadki: ruch liniowy z nieregularnym czasem, dwa rozdzielone obiekty, zanik i powrót, terminacja, bramka włącznie, remisy i niezależność kolejności, asocjacja jeden-do-jednego, skrzyżowanie z oczekiwanym przełączeniem ID, atomowe odrzucanie niepoprawnego wejścia, skrajne współrzędne i puste klatki. To testy kontraktu i ograniczeń, nie metryki benchmarku. Wynik należy odczytać z CI dla exact SHA; walidacja sprzętu, integracja z odbiorcą, build i clean-install pozostają NOT_RUN.
+`tests/test_tracker.py` zawiera syntetyczne przypadki: ruch liniowy z nieregularnym czasem, dwa rozdzielone obiekty, zanik i powrót, terminacja, bramka włącznie, remisy i niezależność kolejności, asocjacja jeden-do-jednego, skrzyżowanie z oczekiwanym przełączeniem ID, atomowe odrzucanie niepoprawnego wejścia, skrajne współrzędne i puste klatki. To testy kontraktu i ograniczeń, nie metryki benchmarku. Wynik należy odczytać z CI dla exact SHA; walidacja sprzętu i integracja z odbiorcą pozostają NOT_RUN. Build i clean-install podlegają kontroli w CI dla exact SHA.
+
+## Weryfikacja pakietu
+
+CI buduje sdist i wheel z sdist, instaluje wheel bez indeksu i zależności w nowym venv, wykonuje pip check oraz uruchamia scripts/verify_package.py w trybie izolowanym poza drzewem źródeł. Sprawdza wersję i licencję, zawartość archiwów, brak zależności runtime, import wszystkich symboli kontraktu, syntetyczny smoke test i SHA-256 obu archiwów. Pliki są tymczasowe, bez publikacji. Wynik należy odczytać z joba dla exact SHA.
