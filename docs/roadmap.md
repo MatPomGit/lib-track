@@ -3,17 +3,17 @@
 | Etap | Wynik | Status |
 | --- | --- | --- |
 | T0 | Architektura, moduły, kontrakt, granice | IN_PROGRESS |
-| T1 | Core: `TrackObservation` zaimplementowany; stan ścieżki planowany | IN_PROGRESS |
-| T2 | Algorytm association i model ruchu | NOT_STARTED |
+| T1 | Core: `TrackObservation` zaimplementowany; stan ścieżki zaimplementowany | IMPLEMENTED |
+| T2 | Bazowa asocjacja 2D zaimplementowana, model ruchu planowany | IN_PROGRESS |
 | T3 | Trajektorie, geometria i ocena jakości | NOT_STARTED |
-| T4 | Testy syntetyczne z określonym GT | NOT_STARTED |
+| T4 | Fixture i testy syntetyczne bazowego trackera dodane; szersza ewaluacja planowana | IN_PROGRESS |
 | T5 | Integracja z uprawnionym źródłem i konsumentem | NOT_STARTED |
 
 Wdrożenie nie wymaga nowej kolejki agentów ani serwera. Testy modeli/robotów są oddzielną bramką od walidacji dokumentacji. Release i Pages są osobno zatwierdzane.
 
 ## Najbliższe pakiety prac
 
-**Wersja planu:** 1.1.0 · **Data:** 2026-12-03 · **Priorytet:** P2 (po źródle danych i benchmarku)
+**Wersja planu:** 1.2.0 · **Data:** 2026-12-09 · **Priorytet:** P2 (po źródle danych i benchmarku)
 
 ### Stan i dowody
 
@@ -21,7 +21,7 @@ Wdrożenie nie wymaga nowej kolejki agentów ani serwera. Testy modeli/robotów 
 
 ### Następny pakiet prac
 
-Wybrać test offline z legalnym źródłem i prawdą odniesienia. Dopiero potem doprecyzować stan i asocjację 2D; klatki są po stronie `lib-vis`, tożsamość ścieżek po stronie `lib-track`.
+Dodano deterministyczne fixture generowane w testach, bez danych zewnętrznych. Dodano manifest Python i automatyczną bramkę wheel/sdist, clean-install oraz test zainstalowanego API. Wyniki dla aktualnego SHA są rejestrowane w CI. Kolejny pakiet: model ruchu i porównanie jakości identyfikatorów po weryfikacji bieżącego PR.
 
 ### Kryterium odbioru
 

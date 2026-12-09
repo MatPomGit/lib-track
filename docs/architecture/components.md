@@ -2,14 +2,12 @@
 
 | Moduł | Własność | Status |
 | --- | --- | --- |
-| `lib_track.core` | Eksperymentalny `TrackObservation` 2D; stany śledzenia nadal planowane | PARTIAL / IMPLEMENTED |
-| `lib_track.detections` | Normalizacja detekcji 2D/3D, punktów kluczowych i pomiarów | PLANNED |
-| `lib_track.association` | Kojarzenie detekcji ze ścieżkami i utrzymanie identyfikatorów | PLANNED |
-| `lib_track.motion` | Predykcja stanu i filtrowanie trajektorii | PLANNED |
-| `lib_track.geometry` | Transformacje współrzędnych i fuzja źródeł | PLANNED |
-| `lib_track.trajectories` | Historia położeń, życia i zdarzeń ścieżki | PLANNED |
-| `lib_track.evaluation` | Ewaluacja jakości śledzenia | PLANNED |
+| lib_track.core | TrackObservation i TrackState | EXPERIMENTAL |
+| lib_track.detections | Normalizacja detekcji | PLANNED |
+| lib_track.association | PointTracker2D, lokalne ID i cykl życia | EXPERIMENTAL |
+| lib_track.motion | Predykcja i filtrowanie | PLANNED |
+| lib_track.geometry | Transformacje i fuzja | PLANNED |
+| lib_track.trajectories | Historia i zdarzenia | PLANNED |
+| lib_track.evaluation | Metryki jakości | PLANNED |
 
-Algorytmy są projektowane niezależnie od OpenCV, ROS2, Unity i Unreal, aby nie wymagać tych środowisk do podstawowych testów. Śledzenie nie zakłada identyfikacji biometrycznej osoby. Adapters sprzętowe powinny mapować dane z zachowaniem pochodzenia i znaczników czasu.
-
-`lib_track.core.observation.TrackObservation` jest importowalnym, eksperymentalnym API źródłowym. Pozostałe kontrakty są propozycją. Zobacz [kontrakt](../contracts.md).
+Rdzeń korzysta z biblioteki standardowej Python, bez zależności od OpenCV, ROS2 i silników XR. [Kontrakt](../contracts.md).

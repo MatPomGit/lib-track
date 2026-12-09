@@ -2,12 +2,9 @@
 
 | Środowisko | Zakres | Status |
 | --- | --- | --- |
-| Python 3.11 | `TrackObservation`, testy jednostkowe z biblioteki standardowej | CI UNIT TESTS; stan dla konkretnego SHA w GitHub Actions |
-| Python >3.11 | Import i walidacja obserwacji | NOT_VERIFIED |
-| Linux | Uruchomienie regresji w izolowanym GitHub-hosted runnerze | CI UNIT TESTS; nie oznacza instalacji pakietu |
-| Windows | Import, testy syntetyczne | NOT_RUN |
-| OpenCV / NumPy / SciPy | Potencjalne adaptery i metody numeryczne, bez obecnej zależności runtime | NOT_RUN |
-| ROS2, Unity, Unreal | Integracja przez aplikację konsumenta | NOT_RUN |
-| Rzeczywiste kamery / roboty | Tracking na hostach docelowych | NOT_RUN |
+| Python 3.11 / Linux | Testy źródłowe, wheel/sdist, clean-install, import i smoke | Wynik według exact SHA w CI |
+| Python >3.11 / Windows | Import i testy syntetyczne | NOT_RUN |
+| OpenCV / NumPy / SciPy | Potencjalne adaptery | NOT_RUN |
+| ROS2, Unity, Unreal, kamery i roboty | Integracja odbiorcy | NOT_RUN |
 
-Obecny moduł punktu 2D nie jest jeszcze dystrybuowanym pakietem. Brak `pyproject.toml`, testu build i clean-install. Nie deklarować wsparcia sprzętu, SDK ani kolejnych wersji Pythona bez testu z podaniem SHA i środowiska.
+API TrackObservation zachowano. Pakiet deklaruje Python >=3.11 i nie zawiera zależności runtime. Brak potwierdzonego wsparcia sprzętowego i odbiorców.

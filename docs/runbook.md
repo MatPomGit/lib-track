@@ -1,8 +1,8 @@
 # Runbook uruchomienia i wydania biblioteki
 
-**Stan: NOT_CONFIGURED.** Szablon nie ma produkcyjnego runtime, pakietu ani aktywnego wsparcia.
+**Stan: DEVELOPMENT / NOT_RELEASED.** Manifest Python i procedura testowania pakietu są skonfigurowane.
 
-Po pierwszej implementacji zapisz zweryfikowane polecenia budowania, instalacji w czystym środowisku, testów API, diagnostyki, rollbacku i odtwarzania wersji. Opisz SHA źródeł, narzędzia, lockfile, hash wynikowego artefaktu i uprawnienia. Bez sekretów, prywatnych logów i rzeczywistych danych osób badanych.
+Procedura lokalna: [instalacja](installation.md). CI wykonuje budowanie sdist i wheel, instalację wheel bez sieci w nowym venv, pip check, izolowany import publicznego API i smoke test trackera. Sumy SHA-256 archiwów zapisuje w logu; tymczasowe pliki usuwa. Rollback przed wydaniem: wycofać commit w gałęzi PR lub porzucić draft. Opisz SHA źródeł, narzędzia, lockfile, hash wynikowego artefaktu i uprawnienia. Bez sekretów, prywatnych logów i rzeczywistych danych osób badanych.
 
 Rozdziel: walidację statyczną, build, test artefaktu, wydanie, publikację do registry i instalację konsumenta. Każdy etap ma własne dowody. `NOT_RUN` i `NOT_RELEASED` nie oznaczają `PASS`.
 

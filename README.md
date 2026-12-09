@@ -2,15 +2,15 @@
 
 **Tracking:** wspólna biblioteka do śledzenia obiektów, osób, punktów i trajektorii w czasie. Celem jest utrzymywanie tożsamości śledzonego obiektu na podstawie kolejnych obserwacji, w 2D lub 3D, niezależnie od konkretnego silnika wizji, robota lub symulatora.
 
-**Status: EXPERIMENTAL_CORE / TRACKING_NOT_IMPLEMENTED / NOT_RELEASED.** Zaimplementowano walidowany, niemutowalny model pojedynczej obserwacji 2D `TrackObservation`. Kojarzenie obserwacji, predykcja i zarządzanie trajektoriami pozostają planowane. Nie ma jeszcze pakietu dystrybucyjnego.
+**Status: EXPERIMENTAL_TRACKING_2D / NOT_RELEASED.** Zaimplementowano `TrackObservation`, `TrackState` oraz `PointTracker2D`: deterministyczne kojarzenie punktów, lokalne ID i cykl active/lost/terminated. Predykcja ruchu, geometria 3D i historia trajektorii pozostają planowane. Pakiet można budować lokalnie z manifestu Python; biblioteka pozostaje niewydana.
 
 ## Moduły
 
 | Moduł | Odpowiedzialność | Status |
 | --- | --- | --- |
-| [core](src/lib_track/core/README.md) | `TrackObservation` dla punktu 2D w pikselach; stany śledzenia dopiero planowane | PARTIAL / EXPERIMENTAL |
+| [core](src/lib_track/core/README.md) | `TrackObservation` dla punktu 2D w pikselach; niemutowalny stan śledzenia | IMPLEMENTED / EXPERIMENTAL |
 | [detections](src/lib_track/detections/README.md) | Normalizacja detekcji 2D/3D, punktów kluczowych i pomiarów | PLANNED |
-| [association](src/lib_track/association/README.md) | Kojarzenie detekcji ze ścieżkami i utrzymanie identyfikatorów | PLANNED |
+| [association](src/lib_track/association/README.md) | Kojarzenie punktów według odległości i utrzymanie lokalnych ID | EXPERIMENTAL |
 | [motion](src/lib_track/motion/README.md) | Predykcja stanu i filtrowanie trajektorii | PLANNED |
 | [geometry](src/lib_track/geometry/README.md) | Transformacje współrzędnych i fuzja źródeł | PLANNED |
 | [trajectories](src/lib_track/trajectories/README.md) | Historia położeń, życia i zdarzeń ścieżki | PLANNED |
@@ -22,7 +22,7 @@ Przykładowe zastosowania to analiza ruchu awatarów, śledzenie sylwetek i dło
 
 [Architektura](ARCHITECTURE.md) · [kontrakty](docs/contracts.md) · [testy](docs/testing.md) · [roadmap](docs/roadmap.md) · [prywatność](docs/privacy.md).
 
-Kanoniczne eksperymentalne API obejmuje `lib_track.core.observation.TrackObservation` (Python 3.11+). Istnieją testy jednostkowe walidacji obserwacji, lecz brak testów algorytmu śledzenia i potwierdzonego odbiorcy produkcyjnego. Nie przeprowadzono build ani clean-install pakietu. Wydanie i witryna GitHub Pages nie są publikowane.
+Kanoniczne eksperymentalne API 0.2.0 obejmuje `TrackObservation`, `TrackState` i `PointTracker2D` (Python 3.11+). Dostępne są testy syntetyczne, w tym przypadek przełączenia ID przy przecięciu ścieżek. Weryfikacja rzeczywistych odbiorców pozostaje otwarta. Build i clean-install są kontrolowane w CI dla konkretnego SHA. Instrukcja: [instalacja](docs/installation.md). Wydanie i witryna GitHub Pages nie są publikowane.
 
 ## Licencja
 
