@@ -1,11 +1,11 @@
 # Instalacja
 
-Nie ma jeszcze dystrybuowanego pakietu `lib-track` ani konfiguracji `pyproject.toml`. Dostępny jest eksperymentalny, importowalny ze źródeł `TrackObservation`, ale pełne algorytmy śledzenia nie zostały zaimplementowane.
+Eksperymentalne moduły TrackObservation, TrackState i PointTracker2D są dostępne ze źródeł. Pakiet dystrybucyjny i manifest pyproject.toml pozostają planowane.
 
-Na Pythonie 3.11+ w katalogu repozytorium można wykonać testy źródeł, bez instalowania zależności:
+Python 3.11+, testy źródłowe:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Testy dodają katalog `src/` do ścieżki modułów. Nie jest to walidacja instalacji pakietu. Wydanie wymaga manifestu PEP 517/518, budowy wheel/sdist, clean-install w pustym środowisku, testu importu i przeglądu licencji oraz zależności. Konfiguracje sprzętu pozostają w prywatnym rejestrze `devices`.
+Testy dodają src/ do ścieżki modułów; nie potwierdzają instalowalności. Wydanie wymaga PEP 517/518, wheel/sdist, clean-install, testu importu, przeglądu licencji i zależności.

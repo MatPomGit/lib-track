@@ -2,4 +2,4 @@
 
 [core](core/README.md) · [detections](detections/README.md) · [association](association/README.md) · [motion](motion/README.md) · [geometry](geometry/README.md) · [trajectories](trajectories/README.md) · [evaluation](evaluation/README.md).
 
-Zaimplementowano tylko `lib_track.core.observation.TrackObservation`, eksperymentalny kontrakt pojedynczej obserwacji punktowej 2D. Pozostałe mechanizmy śledzenia są planowane. Szczegóły API są w [kontrakcie](../../docs/contracts.md); biblioteka nie została wydana.
+Eksperymentalne API: TrackObservation, TrackState, PointTracker2D. Predykcja, historia i ocena jakości pozostają planowane. [Kontrakt](../../docs/contracts.md); biblioteka niewydana.

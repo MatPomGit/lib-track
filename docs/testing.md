@@ -24,3 +24,7 @@ python scripts/validate_documentation.py
 python scripts/validate_pages.py
 python -m unittest discover -s tests -v
 ```
+
+## Bazowy tracker 0.2.0
+
+`tests/test_tracker.py` zawiera syntetyczne przypadki: ruch liniowy z nieregularnym czasem, dwa rozdzielone obiekty, zanik i powrót, terminacja, bramka włącznie, remisy i niezależność kolejności, asocjacja jeden-do-jednego, skrzyżowanie z oczekiwanym przełączeniem ID, atomowe odrzucanie niepoprawnego wejścia, skrajne współrzędne i puste klatki. To testy kontraktu i ograniczeń, nie metryki benchmarku. Wynik należy odczytać z CI dla exact SHA; walidacja sprzętu, integracja z odbiorcą, build i clean-install pozostają NOT_RUN.

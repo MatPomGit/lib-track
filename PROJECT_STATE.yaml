@@ -4,16 +4,16 @@ repository_type: lib
 component_id: lib-track
 programme: research-autopilot
 owner: MatPomGit
-updated: 2026-11-23
+updated: 2026-12-09
 lifecycle: development
 evidence_status: partial
 device_validation_status: not_applicable
 pages_status: not_configured
 release_status: not_released
-source_version: 0.1.0
-next_action: implement_track_state_and_association_contract
+source_version: 0.2.0
+next_action: verify_tracker_ci_and_prepare_python_distribution
 blockers:
-  - tracking_pipeline_not_implemented
+  - motion_prediction_and_trajectory_history_not_implemented
   - verify_third_party_rights_and_release_approval
-  - tracking_e2e_not_run
+  - consumer_tracking_e2e_not_run
   - wheel_build_and_clean_install_not_run
