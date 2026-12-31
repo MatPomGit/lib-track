@@ -3,6 +3,7 @@ from math import dist
 
 from ..core.observation import TrackObservation, _finite_real
 from ..core.state import TrackState
+from ..motion.constant_velocity import predict_position
 
 
 class PointTracker2D:
@@ -11,6 +12,7 @@ class PointTracker2D:
     def __init__(
         self, *, stream_id: str, clock_domain: str, frame_id: str,
         max_distance_px: float, max_missed_frames: int = 2,
+        use_motion_prediction: bool = False,
     ) -> None:
         for value in (stream_id, clock_domain, frame_id):
             if not isinstance(value, str) or not value.strip():
@@ -19,6 +21,10 @@ class PointTracker2D:
             raise ValueError("max_distance_px must be finite and positive")
         if type(max_missed_frames) is not int or max_missed_frames < 0:
             raise ValueError("max_missed_frames must be a nonnegative integer")
+        if type(use_motion_prediction) is not bool:
+            raise ValueError("use_motion_prediction must be a bool")
+        self._use_motion_prediction = use_motion_prediction
+        self._previous: dict[int, TrackObservation] = {}
         self._scope = (stream_id, clock_domain, frame_id)
         self._gate = float(max_distance_px)
         self._max_missed = max_missed_frames
@@ -62,8 +68,12 @@ class PointTracker2D:
         # A total order makes ties independent of the input order.
         candidates = []
         for track in self._tracks.values():
+            position = track.position_px
+            if self._use_motion_prediction and track.track_id in self._previous:
+                position = predict_position(self._previous[track.track_id],
+                                            track.last_observation, timestamp_monotonic_s)
             for obs_id, obs in by_id.items():
-                distance = dist(track.position_px, obs.geometry_px)
+                distance = dist(position, obs.geometry_px)
                 if distance <= self._gate:
                     candidates.append((distance, track.track_id, obs_id))
         matched: dict[int, str] = {}
@@ -93,6 +103,11 @@ class PointTracker2D:
             )
             next_id += 1
 
+        previous = dict(self._previous)
+        if self._use_motion_prediction:
+            for track_id in matched:
+                previous[track_id] = self._tracks[track_id].last_observation
+        self._previous = {k: v for k, v in previous.items() if states[k].status != "terminated"}
         self._tracks = {k: v for k, v in states.items() if v.status != "terminated"}
         self._next_id = next_id
         self._last_time = timestamp_monotonic_s
