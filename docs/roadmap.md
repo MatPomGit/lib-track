@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | T0 | Architektura, moduły, kontrakt, granice | IN_PROGRESS |
 | T1 | Core: `TrackObservation` zaimplementowany; stan ścieżki zaimplementowany | IMPLEMENTED |
-| T2 | Bazowa asocjacja 2D zaimplementowana, model ruchu planowany | IN_PROGRESS |
+| T2 | Bazowa asocjacja 2D zaimplementowana, opcjonalny CV zaimplementowany; testy oczekują weryfikacji | IN_PROGRESS |
 | T3 | Trajektorie, geometria i ocena jakości | NOT_STARTED |
 | T4 | Fixture i testy syntetyczne bazowego trackera dodane; szersza ewaluacja planowana | IN_PROGRESS |
 | T5 | Integracja z uprawnionym źródłem i konsumentem | NOT_STARTED |
@@ -21,7 +21,7 @@ Wdrożenie nie wymaga nowej kolejki agentów ani serwera. Testy modeli/robotów 
 
 ### Następny pakiet prac
 
-Dodano deterministyczne fixture generowane w testach, bez danych zewnętrznych. Dodano manifest Python i automatyczną bramkę wheel/sdist, clean-install oraz test zainstalowanego API. Wyniki dla aktualnego SHA są rejestrowane w CI. Kolejny pakiet: model ruchu i porównanie jakości identyfikatorów po weryfikacji bieżącego PR.
+Dodano deterministyczne fixture generowane w testach, bez danych zewnętrznych. Dodano manifest Python i automatyczną bramkę wheel/sdist, clean-install oraz test zainstalowanego API. Wyniki dla aktualnego SHA są rejestrowane w CI. Dodano opcjonalny CV i syntetyczne porównania identyfikatorów; wyniki testów wymagają weryfikacji na dokładnym SHA.
 
 ### Kryterium odbioru
 
