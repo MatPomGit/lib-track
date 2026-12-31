@@ -2,7 +2,7 @@
 
 **Tracking:** wspólna biblioteka do śledzenia obiektów, osób, punktów i trajektorii w czasie. Celem jest utrzymywanie tożsamości śledzonego obiektu na podstawie kolejnych obserwacji, w 2D lub 3D, niezależnie od konkretnego silnika wizji, robota lub symulatora.
 
-**Status: EXPERIMENTAL_TRACKING_2D / NOT_RELEASED.** Zaimplementowano `TrackObservation`, `TrackState` oraz `PointTracker2D`: deterministyczne kojarzenie punktów, lokalne ID i cykl active/lost/terminated. Predykcja ruchu, geometria 3D i historia trajektorii pozostają planowane. Pakiet można budować lokalnie z manifestu Python; biblioteka pozostaje niewydana.
+**Status: EXPERIMENTAL_TRACKING_2D / NOT_RELEASED.** Zaimplementowano `TrackObservation`, `TrackState` oraz `PointTracker2D`: deterministyczne kojarzenie punktów, lokalne ID i cykl active/lost/terminated. Opcjonalna predykcja stałej prędkości (CV) jest zaimplementowana; geometria 3D i historia trajektorii pozostają planowane. Pakiet można budować lokalnie z manifestu Python; biblioteka pozostaje niewydana.
 
 ## Moduły
 
@@ -11,7 +11,7 @@
 | [core](src/lib_track/core/README.md) | `TrackObservation` dla punktu 2D w pikselach; niemutowalny stan śledzenia | IMPLEMENTED / EXPERIMENTAL |
 | [detections](src/lib_track/detections/README.md) | Normalizacja detekcji 2D/3D, punktów kluczowych i pomiarów | PLANNED |
 | [association](src/lib_track/association/README.md) | Kojarzenie punktów według odległości i utrzymanie lokalnych ID | EXPERIMENTAL |
-| [motion](src/lib_track/motion/README.md) | Predykcja stanu i filtrowanie trajektorii | PLANNED |
+| [motion](src/lib_track/motion/README.md) | Predykcja CV; filtrowanie trajektorii planowane | EXPERIMENTAL |
 | [geometry](src/lib_track/geometry/README.md) | Transformacje współrzędnych i fuzja źródeł | PLANNED |
 | [trajectories](src/lib_track/trajectories/README.md) | Historia położeń, życia i zdarzeń ścieżki | PLANNED |
 | [evaluation](src/lib_track/evaluation/README.md) | Ewaluacja jakości śledzenia | PLANNED |
